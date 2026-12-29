@@ -1,4 +1,4 @@
-# FESTORA 2.0
+# FESTORA 
 
 ## Run locally
 
