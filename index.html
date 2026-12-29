@@ -837,5 +837,29 @@
   <script src="js/profile-menu.js"></script>
   <script src="js/create-event.js"></script>
   <script src="js/assistant.js"></script>
+  <!-- ASK FESTORA CHATBOT -->
+<button id="chat-fab" type="button"
+        aria-label="Ask FESTORA"
+        aria-expanded="false">
+  Ask FESTORA
+</button>
+
+<div id="chat-panel" hidden>
+  <div class="chat-header">
+    <h3>Ask FESTORA</h3>
+    <button id="chat-close" type="button">×</button>
+  </div>
+
+  <div id="chat-log"></div>
+  <div id="chat-chips"></div>
+
+  <form id="chat-form">
+    <input id="chat-input"
+           type="text"
+           placeholder="Ask me anything..."
+           required>
+    <button type="submit">Send</button>
+  </form>
+</div>
 </body>
 </html>
