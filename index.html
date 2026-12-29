@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FESTORA — Campus Event Portal</title>
+  <meta name="description" content="FESTORA brings your campus together through technology, creativity, competition, and collaboration." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Lato:wght@400;700&family=Red+Hat+Mono:wght@400;500&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900&family=Manrope:wght@400;500;600;700&display=swap" />
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+</head>
+<body id="top">
+
+  <!-- ============ HEADER (Figma: Header 1:1274) ============ -->
+  <header class="site-header" data-node-id="1:1274">
+    <div class="wrap nav-inner">
+      <a class="brand fx-brand" href="#home" aria-label="FESTORA home"><svg class="fx-mark" viewBox="0 0 32 30" aria-hidden="true"><path d="M9 2H31L27.5 8H12.5Z M6.5 11H23L19.5 17H9L5 29H0Z" fill="url(#fxMarkGrad)"/><defs><linearGradient id="fxMarkGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c1fff"/><stop offset="1" stop-color="#d68bff"/></linearGradient></defs></svg><span>FESTORA</span></a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#home" class="is-active" aria-current="page">Home</a>
+        <a href="#discover">Discover Events</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+        <a href="#profile" id="nav-profile" hidden>My Profile</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-profile-wrap">
+          <button class="nav-avatar" id="nav-avatar" type="button" aria-label="Open profile menu" aria-haspopup="true" aria-expanded="false" aria-controls="profile-menu"></button>
+          <div class="profile-menu" id="profile-menu" role="menu" hidden>
+            <div class="pm-head">
+              <div class="pm-avatar" id="pm-avatar" aria-hidden="true"></div>
+              <div>
+                <strong id="pm-name">Guest</strong>
+                <span id="pm-username">Sign in to see your profile</span>
+              </div>
+            </div>
+            <div class="pm-links">
+              <button type="button" role="menuitem" data-open-profile="profile"><span class="material-symbols-outlined">account_circle</span>My Profile</button>
+              <button type="button" role="menuitem" id="pm-create"><span class="material-symbols-outlined">add_circle</span>Create Event</button>
+              <button type="button" role="menuitem" data-open-profile="myevents"><span class="material-symbols-outlined">event_note</span>My Created Events</button>
+              <button type="button" role="menuitem" data-open-profile="edit"><span class="material-symbols-outlined">edit</span>Edit Profile</button>
+              <button type="button" role="menuitem" data-open-profile="favorites"><span class="material-symbols-outlined">bookmark</span>Favorite Events</button>
+              <button type="button" role="menuitem" data-open-profile="registered"><span class="material-symbols-outlined">confirmation_number</span>Registered Events</button>
+              <button type="button" role="menuitem" data-open-profile="recent"><span class="material-symbols-outlined">history</span>Recently Viewed</button>
+              <button type="button" role="menuitem" data-open-profile="recommended"><span class="material-symbols-outlined">auto_awesome</span>Recommended</button>
+              <button type="button" role="menuitem" data-open-profile="settings"><span class="material-symbols-outlined">settings</span>Settings</button>
+            </div>
+            <button class="pm-logout" type="button" id="pm-logout" role="menuitem">
+              <span class="material-symbols-outlined">logout</span>Log Out
+            </button>
+          </div>
+        </div>
+        <a class="btn btn--glass btn--sm" href="#home">Login <span aria-hidden="true">→</span></a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-nav" aria-expanded="false">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ FIRST SCREEN ============ -->
+    <section class="fx-hero" id="home" aria-labelledby="fx-title">
+      <canvas class="fx-dust" aria-hidden="true"></canvas>
+      <div class="fx-content">
+        <p class="fx-badge"><span aria-hidden="true">✦</span>YOUR CAMPUS, YOUR MOMENT</p>
+        <h1 class="fx-sr" id="fx-title">FESTORA</h1>
+        <div class="fx-stage" aria-hidden="true">
+          <svg viewBox="0 0 980 220" focusable="false">
+            <defs>
+              <linearGradient id="fxTitle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ff"/><stop offset=".55" stop-color="#d9bcff"/><stop offset="1" stop-color="#9f72ee"/></linearGradient>
+              <linearGradient id="fxRibbon" gradientUnits="userSpaceOnUse" x1="-300" y1="0" x2="960" y2="0"><stop offset="0" stop-color="#6a00ff" stop-opacity="0"/><stop offset=".2" stop-color="#b44dff"/><stop offset=".55" stop-color="#8a12ff"/><stop offset=".86" stop-color="#d9a2ff"/><stop offset="1" stop-color="#7a00ff" stop-opacity=".25"/></linearGradient>
+              <linearGradient id="fxRing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2b8ff"/><stop offset=".5" stop-color="#7d1fe0" stop-opacity=".55"/><stop offset="1" stop-color="#f0d6ff"/></linearGradient>
+              <radialGradient id="fxSpark"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#e9c8ff"/><stop offset="1" stop-color="#8b12ff" stop-opacity="0"/></radialGradient>
+              <filter id="fxBlur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="11"/></filter>
+              <filter id="fxSoft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g fill="none" stroke="url(#fxRibbon)" stroke-linecap="round">
+              <path d="M-420 -20 C-120 60 80 170 300 232 C520 300 770 342 900 308 C985 282 975 225 890 182" stroke-width="26" opacity=".55" filter="url(#fxBlur)"/>
+              <path d="M-420 -20 C-120 60 80 170 300 232 C520 300 770 342 900 308 C985 282 975 225 890 182" stroke-width="6" filter="url(#fxSoft)"/>
+              <path d="M-420 10 C-140 95 90 165 330 250 C540 318 790 345 915 298" stroke-width="2.4" opacity=".85"/>
+              <path d="M-380 -34 C-130 30 30 118 112 140" stroke-width="12" opacity=".6" filter="url(#fxBlur)"/>
+              <path class="fx-flow" d="M-420 -20 C-120 60 80 170 300 232 C520 300 770 342 900 308 C985 282 975 225 890 182" stroke="#fff" stroke-width="3" filter="url(#fxSoft)"/>
+            </g>
+            <g transform="rotate(-7.5 490 101)">
+              <g class="fx-ring" fill="none" filter="url(#fxSoft)">
+                <ellipse cx="490" cy="101" rx="386" ry="68" stroke="url(#fxRing)" stroke-width="2.6"/>
+                <ellipse class="fx-comet" cx="490" cy="101" rx="386" ry="68" stroke="#fff" stroke-width="2.6"/>
+              </g>
+            </g>
+            <text class="fx-word" x="493" y="141" text-anchor="middle" textLength="566" lengthAdjust="spacingAndGlyphs" fill="url(#fxTitle)">FESTORA</text>
+            <g class="fx-spark">
+              <circle cx="715" cy="42" r="26" fill="url(#fxSpark)"/>
+              <path d="M715 6 L718 39 L751 42 L718 45 L715 78 L712 45 L679 42 L712 39 Z" fill="#fff" opacity=".85"/>
+            </g>
+          </svg>
+        </div>
+        <h2 class="fx-tag">Every Event. Every Experience. <span>One Destination.</span></h2>
+        <p class="fx-desc">Discover exciting campus events, showcase your talents, connect with your community and turn every participation into a memorable experience.</p>
+        <div class="fx-actions">
+          <a class="fx-btn fx-btn--fill" href="#discover">Explore Events <span aria-hidden="true">→</span></a>
+          <a class="fx-btn fx-btn--line" id="hero-get-started" href="#profile">Get Started <span class="fx-play" aria-hidden="true">▶</span></a>
+        </div>
+      </div>
+      <a class="fx-scroll" href="#featured"><span>Scroll Down</span><i class="fx-line" aria-hidden="true"></i><i class="fx-mouse" aria-hidden="true"></i></a>
+    </section>
+    
+
+    <!-- ============ HERO: event image carousel ============ -->
+    <section class="hero-v2" id="featured" aria-labelledby="hero-title">
+      <div class="hero-v2__intro">
+        <div>
+          <span class="eyebrow eyebrow--gold">Tamil Nadu · Live &amp; upcoming</span>
+          <h1 id="hero-title">Discover events that move you</h1>
+        </div>
+        <div class="hero-v2__actions">
+          <a class="btn btn--gold" href="#events">Explore Events
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+          <a class="btn btn--glass" href="#discover">Discover more</a>
+        </div>
+      </div>
+
+      <div class="hero-stage" id="hero-stage" tabindex="0" aria-roledescription="carousel" aria-label="Featured events">
+        <div class="hero-track" id="hero-track"></div>
+      </div>
+
+      <div class="hero-controls">
+        <button class="hero-arrow" type="button" id="hero-prev" aria-label="Previous event">
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+        <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Choose a featured event"></div>
+        <span class="hero-count" id="hero-count" aria-live="polite"></span>
+        <button class="hero-arrow" type="button" id="hero-next" aria-label="Next event">
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT (Figma: Section 1:584) ============ -->
+    <section class="section section--paper" id="about" data-node-id="1:584">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="about-copy">
+            <div>
+              <span class="eyebrow">About FESTORA</span>
+              <h2 class="h2">More Than Events. A Platform for Experiences.</h2>
+            </div>
+            <p class="lead">FESTORA brings your campus together through technology, creativity, competition, and collaboration. Discover opportunities, participate in meaningful experiences, and celebrate every achievement.</p>
+
+            <div class="features">
+              <div class="feature">
+                <h3>Curated Discovery</h3>
+                <p>Unified institutional calendar across departments.</p>
+              </div>
+              <div class="feature">
+                <h3>Instant Entry</h3>
+                <p>One-tap student registration and conflict checks.</p>
+              </div>
+              <div class="feature">
+                <h3>Verified Records</h3>
+                <p>Official digital certificates for every milestone.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-media">
+            <div class="frame">
+              <div class="photo photo--about" role="img" aria-label="University students celebrating together at an outdoor campus festival pavilion"></div>
+            </div>
+            <div class="about-caption">
+              <span class="eyebrow">Discover · Participate · Experience</span>
+              <p>Built for modern university culture.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fx-section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <span class="eyebrow">Features</span>
+        <h2 class="h2" id="features-title">What you can do on FESTORA</h2>
+        <div class="fx-grid">
+          <article><h3>Event discovery</h3><p>Browse, search and filter campus and city events.</p></article>
+          <article><h3>Registration</h3><p>Register for events online and keep a record of your sign-ups.</p></article>
+          <article><h3>Event management</h3><p>Create events with a photo, edit them and see who registered.</p></article>
+          <article><h3>Participation tracking</h3><p>Your profile shows registrations, saved events and recent activity.</p></article>
+          <article><h3>Recommendations</h3><p>Suggestions based on the events and categories you engage with.</p></article>
+          <article><h3>Certificates <em>Planned</em></h3><p>Participation certificates are not available yet.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CATEGORY BANNERS ============ -->
+    <section class="section section--sand category-banner" aria-labelledby="cat-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="head-copy">
+            <span class="eyebrow">Browse by category</span>
+            <h2 class="h2" id="cat-title">Sports, music, tech and campus</h2>
+          </div>
+        </div>
+        <div class="cat-tiles">
+          <button class="cat-tile cat-tile--large" type="button" data-cat="Sports" data-img="football" aria-label="Browse sports events">
+            <span class="cat-tile__label"><small>Sports</small>Cricket, football, chess &amp; padel</span>
+          </button>
+          <button class="cat-tile" type="button" data-cat="Esports" data-img="pubg" aria-label="Browse esports events">
+            <span class="cat-tile__label"><small>Esports</small>Gaming tournaments</span>
+          </button>
+          <button class="cat-tile" type="button" data-cat="Hackathons" data-img="banner" aria-label="Browse hackathons">
+            <span class="cat-tile__label"><small>Technology</small>Hackathons &amp; coding</span>
+          </button>
+          <button class="cat-tile" type="button" data-cat="University" data-img="openhouse" aria-label="Browse university events">
+            <span class="cat-tile__label"><small>College</small>Campus &amp; institute events</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DISCOVER: CAROUSELS ============ -->
+    <section class="section section--paper discover" id="discover" aria-labelledby="discover-title">
+      <div class="wrap">
+        <div class="discover-head">
+          <div>
+            <span class="eyebrow">Discover</span>
+            <h2 class="h2" id="discover-title">Find events you'll love</h2>
+          </div>
+          <label class="discover-search">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            <input id="disc-search" type="search" placeholder="Search events, sports, hackathons…" aria-label="Search events" autocomplete="off" />
+          </label>
+          <button class="btn btn--gold btn--sm create-entry" type="button" id="open-create">
+            <span class="material-symbols-outlined" aria-hidden="true">add</span>Create your own event</button>
+        </div>
+        <div id="disc-rails"></div>
+      </div>
+    </section>
+
+    <!-- ============ EVENT PAGE (opens per event) ============ -->
+    <div class="event-modal" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="em-title" hidden>
+      <div class="em-backdrop" data-em-close></div>
+      <article class="em-card">
+        <button class="em-close" type="button" data-em-close aria-label="Close event">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+        <div class="em-banner" id="em-banner"></div>
+        <div class="em-body">
+          <div class="em-tags"><span class="pill pill--pale" id="em-category"></span><span class="em-status" id="em-status"></span></div>
+          <h2 class="em-title" id="em-title"></h2>
+          <dl class="em-meta">
+            <div><dt>Date</dt><dd id="em-date"></dd></div>
+            <div><dt>Venue</dt><dd id="em-venue"></dd></div>
+            <div><dt>Organiser</dt><dd id="em-source"></dd></div>
+          </dl>
+          <p class="em-desc" id="em-desc"></p>
+          <dl class="em-facts" id="em-facts"></dl>
+          <div class="em-actions">
+            <button class="btn btn--plum" type="button" id="em-register">Register Now</button>
+            <button class="btn btn--outline" type="button" id="em-save" aria-pressed="false">
+              <span class="material-symbols-outlined" aria-hidden="true">bookmark</span><span>Save</span>
+            </button>
+            <button class="btn btn--outline" type="button" id="em-like" aria-pressed="false">
+              <span class="material-symbols-outlined" aria-hidden="true">favorite</span><span>Like</span>
+            </button>
+            <a class="btn btn--outline" id="em-source-link" href="#" target="_blank" rel="noopener noreferrer">
+              View source <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+          <div class="em-related">
+            <h3>Similar events</h3>
+            <div class="em-rail" id="em-similar"></div>
+          </div>
+          <div class="em-related">
+            <h3>Recommended for you</h3>
+            <div class="em-rail" id="em-recommended"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============ LIVE EVENTS (members only) ============ -->
+    <section class="section section--paper" id="events">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="head-copy">
+            <span class="eyebrow">Live in Chennai</span>
+            <h2 class="h2">Live Events &amp; Hackathons</h2>
+          </div>
+          <p class="lead">Live and upcoming events from official organizer pages. Sign in to view details and register.</p>
+        </div>
+
+        <div class="live-locked" id="live-locked">
+          <span class="material-symbols-outlined live-locked__icon" aria-hidden="true">lock</span>
+          <h3>Members only</h3>
+          <p>Sign in to see live and upcoming events in Chennai.</p>
+          <button class="btn btn--plum" type="button" id="live-signin">Sign in to view events</button>
+        </div>
+
+        <div id="live-content" hidden>
+          <div class="filter-tabs" id="live-filters" role="tablist" aria-label="Filter live events">
+            <button class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all" type="button">All events</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-filter="Hackathons" type="button">Hackathons</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-filter="Esports" type="button">Esports</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-filter="Sports" type="button">Sports</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-filter="Football" type="button">Football</button>
+            <button class="filter-tab" role="tab" aria-selected="false" data-filter="University" type="button">Universities</button>
+          </div>
+
+          <h3 class="live-group-title">Live now</h3>
+          <div class="upcoming-grid" id="live-now"></div>
+          <p class="live-empty" id="live-now-empty" hidden></p>
+
+          <h3 class="live-group-title">Upcoming events</h3>
+          <div class="upcoming-grid" id="live-upcoming"></div>
+          <p class="live-empty" id="live-upcoming-empty" hidden></p>
+
+          <h3 class="live-group-title" id="live-other-title" hidden>Other upcoming events</h3>
+          <div class="upcoming-grid" id="live-other" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS (Figma: Section 1:908) ============ -->
+    <section class="section section--paper" id="how-it-works" data-node-id="1:908">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">How it works</span>
+          <h2 class="h2">Your Next Experience Is<br />Just Three Steps Away.</h2>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <span class="eyebrow eyebrow--mono">01 — Discover</span>
+            <h3>Explore Across Campus</h3>
+            <p>Explore exciting events happening across your institution—from floodlit tournaments to late-night hackathons.</p>
+          </div>
+          <div class="step">
+            <span class="eyebrow eyebrow--mono">02 — Register</span>
+            <h3>Confirm in Seconds</h3>
+            <p>Choose your favourite events and complete registration easily with your student ID and automatic schedule checks.</p>
+          </div>
+          <div class="step">
+            <span class="eyebrow eyebrow--mono">03 — Participate &amp; Celebrate</span>
+            <h3>Earn Recognition</h3>
+            <p>Showcase your skills, track participation, and earn verified digital certificates for every milestone.</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="collage" id="collage"></div>
+      </div>
+    </section>
+
+    <!-- ============ RECOGNITION / CERTIFICATE (Figma: Section 1:968) ============ -->
+    <section class="section section--paper" id="recognition" data-node-id="1:968">
+      <div class="wrap">
+        <div class="recognition">
+          <div class="recognition-copy">
+            <span class="eyebrow">Recognition</span>
+            <h2 class="h2">Every Participation Deserves Recognition.</h2>
+            <p class="lead">Celebrate your journey with digital participation certificates and a verified record of your achievements across every semester.</p>
+            <div>
+              <a class="btn btn--plum" href="#recognition">
+                <span class="material-symbols-outlined">workspace_premium</span>
+                Explore Certificates
+              </a>
+            </div>
+          </div>
+
+          <div class="certificate" data-node-id="1:982" aria-label="Sample digital certificate of participation">
+            <div class="cert-top">
+              <div>
+                <div class="brand">FESTORA</div>
+                <small>YOUR INSTITUTION</small>
+              </div>
+              <div class="cert-badge" aria-hidden="true">
+                <span class="material-symbols-outlined">verified</span>
+              </div>
+            </div>
+
+            <div class="cert-body">
+              <p class="kicker">Certificate of Participation</p>
+              <p class="intro">This officially recognizes that</p>
+              <p class="name">Participant Name</p>
+              <p class="desc">actively participated in <strong>Event Name</strong>.</p>
+            </div>
+
+            <div class="cert-foot">
+              <div>
+                <p class="label">Issued on</p>
+                <p class="value">OCT 25, 2026</p>
+              </div>
+              <div class="cert-sign">
+                <p class="sig">Authorised Signatory</p>
+                <p class="role">TITLE</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ (Figma: Section 1:1190) ============ -->
+    <section class="section section--sand" id="faq" data-node-id="1:1190">
+      <div class="wrap">
+        <div class="faq-head">
+          <span class="eyebrow">Questions &amp; answers</span>
+          <h2 class="h2">Everything You Need to Know</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq">
+            <details open>
+              <summary>How can students register for events? <span class="material-symbols-outlined">add</span></summary>
+              <p>Log in with your institutional email, browse open events, and click Register Now. Your pass and venue details appear immediately in your student profile.</p>
+            </details>
+            <details>
+              <summary>Can I participate in multiple events? <span class="material-symbols-outlined">add</span></summary>
+              <p>Yes. You can register for multiple events as long as their schedules do not overlap. FESTORA runs automatic conflict checks when you register.</p>
+            </details>
+            <details>
+              <summary>How can I check my registration status? <span class="material-symbols-outlined">add</span></summary>
+              <p>Open your student profile to see every event you have registered for, along with its status and venue details.</p>
+            </details>
+            <details>
+              <summary>Where can I download my participation certificates? <span class="material-symbols-outlined">add</span></summary>
+              <p>Certificates appear in your profile under Recognition once an organizer marks your participation as complete.</p>
+            </details>
+            <details>
+              <summary>How can administrators create events? <span class="material-symbols-outlined">add</span></summary>
+              <p>Administrators can create and publish events from the organizer dashboard, including schedules, venues, and registration limits.</p>
+            </details>
+            <details>
+              <summary>How does FESTORA recommend events? <span class="material-symbols-outlined">add</span></summary>
+              <p>Recommendations are based on the categories you follow, the events you have attended, and what is happening on your campus.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section fx-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <span class="eyebrow">Contact</span>
+        <h2 class="h2" id="contact-title">Talk to the FESTORA team</h2>
+        <div class="fx-contact">
+          <p>For questions about an event, use the organiser contact shown on that event’s page.</p>
+          <p><strong>Placeholder:</strong> add your college event office email and phone number here.</p>
+          <a class="fx-btn fx-btn--line" href="#discover">Browse events</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (Figma: Footer 1:1234) ============ -->
+    <!-- ============ MEMBER PROFILE ============ -->
+    <section class="section section--sand" id="profile" aria-labelledby="profile-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="head-copy">
+            <span class="eyebrow">Member profile</span>
+            <h2 class="h2" id="profile-title">My Profile &amp; Performance</h2>
+          </div>
+          <p class="lead">Your details, event activity, and progress. Edit them anytime.</p>
+        </div>
+
+        <div class="live-locked" id="profile-locked">
+          <span class="material-symbols-outlined live-locked__icon" aria-hidden="true">account_circle</span>
+          <h3>Members only</h3>
+          <p>Sign in to view and edit your profile.</p>
+          <button class="btn btn--plum" type="button" id="profile-signin">Sign in to view profile</button>
+        </div>
+
+        <div id="profile-content" hidden>
+          <div class="profile-hero">
+            <div class="profile-avatar" id="p-avatar" aria-hidden="true"></div>
+            <div class="profile-id">
+              <h3 id="p-name"></h3>
+              <p class="profile-sub" id="p-username"></p>
+              <p class="profile-sub" id="p-role"></p>
+              <p class="profile-sub" id="p-email"></p>
+              <div class="profile-level">
+                <strong id="p-level"></strong>
+                <div class="xp-bar" aria-hidden="true"><span id="p-xpbar"></span></div>
+                <small id="p-xp"></small>
+              </div>
+            </div>
+            <div class="profile-hero__actions">
+              <button class="btn btn--plum profile-edit-btn" type="button" id="p-edit-btn">Edit profile</button>
+              <button class="btn btn--outline btn--sm" type="button" id="p-photo-btn">Change photo</button>
+              <input id="p-photo-input" type="file" accept="image/*" hidden />
+            </div>
+          </div>
+
+          <div class="profile-tabs-card">
+            <div class="pref-chips" id="p-prefs" aria-label="Preferred event categories"></div>
+            <div class="ptabs" role="tablist" aria-label="Your collections">
+              <button class="ptab is-active" role="tab" aria-selected="true" data-ptab="favorites" type="button">Favorites</button>
+              <button class="ptab" role="tab" aria-selected="false" data-ptab="registered" type="button">Registered</button>
+              <button class="ptab" role="tab" aria-selected="false" data-ptab="recent" type="button">Recently viewed</button>
+              <button class="ptab" role="tab" aria-selected="false" data-ptab="recommended" type="button">Recommended</button>
+              <button class="ptab" role="tab" aria-selected="false" data-ptab="myevents" type="button">My events</button>
+              <button class="ptab" role="tab" aria-selected="false" data-ptab="settings" type="button">Settings</button>
+            </div>
+            <div class="ptab-panel" id="ptab-panel" role="tabpanel"></div>
+          </div>
+
+          <div class="profile-stats">
+            <div class="stat-box"><strong id="p-stat-regs">0</strong><span>Registrations</span></div>
+            <div class="stat-box"><strong id="p-stat-xp">0</strong><span>XP</span></div>
+            <div class="stat-box"><strong id="p-stat-level">1</strong><span>Level</span></div>
+            <div class="stat-box"><strong id="p-stat-complete">0%</strong><span>Profile complete</span></div>
+          </div>
+
+          <div class="profile-grid">
+            <div class="profile-card">
+              <h3>Skill progress</h3>
+              <p class="profile-note">Share of each category's listed events you have registered for.</p>
+              <div id="p-skills"></div>
+            </div>
+            <div class="profile-card">
+              <h3>Badges</h3>
+              <div class="badge-row" id="p-badges"></div>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            <div class="profile-card">
+              <h3>Registrations</h3>
+              <ul class="reg-list" id="p-regs"></ul>
+              <p class="live-empty" id="p-regs-empty" hidden>No registrations yet. Register for an event to see it here.</p>
+            </div>
+
+            <div class="profile-card" id="p-details-card">
+              <h3>Details</h3>
+              <dl class="details-list" id="p-details"></dl>
+              <p class="details-desc" id="p-bio"></p>
+            </div>
+
+            <form class="profile-card profile-form" id="p-form" hidden>
+              <h3>Edit details</h3>
+              <div class="field"><label for="f-name">Full name</label><input id="f-name" type="text" maxlength="60" required /></div>
+              <div class="field"><label for="f-username">Username</label><input id="f-username" type="text" maxlength="30" placeholder="your_handle" /></div>
+              <div class="field"><label for="f-role">Role</label><input id="f-role" type="text" maxlength="60" placeholder="Student, Organiser, Participant" /></div>
+              <div class="field"><label for="f-campus">Campus or organisation</label><input id="f-campus" type="text" maxlength="80" /></div>
+              <div class="field"><label for="f-phone">Phone</label><input id="f-phone" type="tel" maxlength="20" /></div>
+              <div class="field"><label for="f-interests">Interests (comma separated)</label><input id="f-interests" type="text" maxlength="120" placeholder="Hackathons, Esports, Chess" /></div>
+              <div class="field"><label for="f-bio">Bio</label><textarea id="f-bio" maxlength="300"></textarea></div>
+              <div class="field"><label for="f-photo">Profile photo (under 800 KB)</label><input id="f-photo" type="file" accept="image/*" /></div>
+              <div class="profile-form__actions">
+                <button class="btn btn--outline" type="button" id="p-cancel">Cancel</button>
+                <button class="btn btn--plum" type="submit">Save profile</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <footer class="site-footer" data-node-id="1:1234">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">FESTORA</div>
+        <p>Discover. Participate. Experience. The editorial college event and participation management platform.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick navigation</h4>
+        <nav aria-label="Footer navigation">
+          <a href="#events">Explore Events</a>
+          <a href="#about">About Us</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
+        </nav>
+      </div>
+
+      <div class="footer-connect">
+        <h4>Connect</h4>
+        <div class="social">
+          <a href="#" aria-label="FESTORA Community"><span class="material-symbols-outlined">public</span></a>
+          <a href="mailto:events@festora-campus.edu" aria-label="Email FESTORA"><span class="material-symbols-outlined">mail</span></a>
+          <a href="#" aria-label="Share FESTORA"><span class="material-symbols-outlined">share</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 FESTORA. All rights reserved.</span>
+      <span class="mono">CRAFTED FOR UNIVERSITY CULTURE</span>
+    </div>
+  </footer>
+
+  <!-- ============ SIGN-IN POP-UP ============ -->
+  <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+    <div class="auth-backdrop" data-auth-close></div>
+    <div class="auth-card">
+      <button class="chat-close auth-close" type="button" data-auth-close aria-label="Close sign in">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+      <span class="eyebrow" id="auth-eyebrow">Member sign in</span>
+      <h2 class="auth-title" id="auth-title">Sign in to FESTORA</h2>
+      <p class="auth-context" id="auth-context"></p>
+
+      <form class="auth-form" id="auth-form" novalidate>
+        <div class="field auth-signup-only" hidden>
+          <label for="auth-name">Full name</label>
+          <input id="auth-name" type="text" placeholder="Your full name" autocomplete="name" maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" placeholder="you@university.edu" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" placeholder="At least 6 characters" autocomplete="current-password" minlength="6" required />
+        </div>
+        <div class="field auth-signup-only" hidden>
+          <label for="auth-confirm">Confirm password</label>
+          <input id="auth-confirm" type="password" placeholder="Type the password again" autocomplete="new-password" minlength="6" />
+        </div>
+        <div class="field auth-signup-only" hidden>
+          <label for="auth-phone">Phone (optional)</label>
+          <input id="auth-phone" type="tel" placeholder="e.g. +91 98765 43210" autocomplete="tel" maxlength="20" />
+        </div>
+        <p class="form-status" id="auth-status" role="status" aria-live="polite"></p>
+        <button class="btn btn--plum" type="submit" id="auth-submit">Sign in</button>
+      </form>
+
+      <div class="auth-switch">
+        <button type="button" class="auth-link" id="auth-mode-toggle">New to FESTORA? Create an account</button>
+        <button type="button" class="auth-link" id="auth-forgot">Forgot password?</button>
+      </div>
+      <p class="auth-note">Sign in securely with your FESTORA account.</p>
+    </div>
+  </div>
+
+  <!-- ============ EVENT DETAILS ============ -->
+  <div class="auth-modal" id="details-modal" role="dialog" aria-modal="true" aria-labelledby="details-title" hidden>
+    <div class="auth-backdrop" data-details-close></div>
+    <div class="auth-card details-card">
+      <button class="chat-close auth-close" type="button" data-details-close aria-label="Close details">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+      <span class="pill pill--pale" id="details-category"></span>
+      <h2 class="auth-title" id="details-title"></h2>
+      <dl class="details-list">
+        <div><dt>Date</dt><dd id="details-date"></dd></div>
+        <div><dt>Venue</dt><dd id="details-venue"></dd></div>
+        <div><dt>Status</dt><dd id="details-status"></dd></div>
+        <div><dt>Category</dt><dd id="details-category-2"></dd></div>
+      </dl>
+      <p class="details-desc" id="details-desc"></p>
+      <dl class="details-list" id="details-facts"></dl>
+      <div class="details-actions">
+        <button class="btn btn--outline" type="button" data-details-close>Close</button>
+        <button class="btn btn--plum" type="button" id="details-register">Register Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ REGISTER: confirm event details first ============ -->
+  <div class="auth-modal" id="register-modal" role="dialog" aria-modal="true" aria-labelledby="register-title" hidden>
+    <div class="auth-backdrop" data-register-close></div>
+    <div class="auth-card">
+      <span class="eyebrow" id="register-category">Event</span>
+      <h2 class="auth-title" id="register-title"></h2>
+      <dl class="details-list" id="register-facts"></dl>
+      <p class="details-desc" id="register-desc"></p>
+      <p class="auth-note">We will save your registration with your profile details.</p>
+      <div class="details-actions">
+        <button class="btn btn--outline" type="button" data-register-close>Cancel</button>
+        <button class="btn btn--plum" type="button" id="register-confirm">Confirm registration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ REGISTRATION CONFIRMED / REDIRECT ============ -->
+  <div class="auth-modal" id="redirect-modal" role="dialog" aria-modal="true" aria-labelledby="redirect-title" hidden>
+    <div class="auth-backdrop"></div>
+    <div class="auth-card">
+      <span class="eyebrow">Registration saved</span>
+      <h2 class="auth-title" id="redirect-title">You're registered</h2>
+      <p class="auth-context" id="redirect-event"></p>
+      <p class="details-desc" id="redirect-count"></p>
+      <div class="details-actions">
+        <button class="btn btn--outline" type="button" id="redirect-stay">Stay on FESTORA</button>
+        <a class="btn btn--plum" id="redirect-go" href="#" target="_self" rel="noopener">Go to official event page</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CREATE EVENT (members) ============ -->
+  <div class="event-modal create-modal" id="create-modal" role="dialog" aria-modal="true" aria-labelledby="create-title" hidden>
+    <div class="em-backdrop" data-create-close></div>
+    <article class="em-card create-card">
+      <button class="em-close" type="button" data-create-close aria-label="Close">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+      <div class="create-body">
+        <span class="eyebrow">Create your event</span>
+        <h2 class="em-title" id="create-title">New event</h2>
+        <p class="lead create-lead">Fill in the details, generate an AI poster, then publish. Your event appears on FESTORA straight away.</p>
+
+        <form id="create-form" class="create-form" novalidate>
+          <div class="cgrid">
+            <div class="cfield cfield--wide"><label for="c-title">Event name</label>
+              <input id="c-title" type="text" maxlength="100" placeholder="e.g. Chennai Gaming Night" required /><p class="cerr" data-err="c-title"></p></div>
+            <div class="cfield"><label for="c-category">Category</label>
+              <select id="c-category" required>
+                <option value="">Choose a category</option>
+                <option>Gaming</option><option>College Festival</option><option>Technical Symposium</option>
+                <option>Music Festival</option><option>Sports</option><option>Hackathon</option>
+                <option>Cultural</option><option>Workshop</option><option>Conference</option>
+                <option>Celebration</option><option>Other</option>
+              </select><p class="cerr" data-err="c-category"></p></div>
+            <div class="cfield"><label for="c-organizer">Organizer name</label>
+              <input id="c-organizer" type="text" maxlength="80" required /><p class="cerr" data-err="c-organizer"></p></div>
+            <div class="cfield cfield--wide"><label for="c-desc">Description</label>
+              <textarea id="c-desc" maxlength="1000" placeholder="What is the event about? (10 to 1000 characters)" required></textarea><p class="cerr" data-err="c-desc"></p></div>
+            <div class="cfield"><label for="c-date">Event date</label>
+              <input id="c-date" type="date" required /><p class="cerr" data-err="c-date"></p></div>
+            <div class="cfield"><label for="c-time">Event time</label>
+              <input id="c-time" type="time" required /><p class="cerr" data-err="c-time"></p></div>
+            <div class="cfield"><label for="c-mode">Online or offline</label>
+              <select id="c-mode"><option>Offline</option><option>Online</option></select><p class="cerr" data-err="c-mode"></p></div>
+            <div class="cfield" id="c-venue-wrap"><label for="c-venue">Venue</label>
+              <input id="c-venue" type="text" maxlength="150" placeholder="Place, city" /><p class="cerr" data-err="c-venue"></p></div>
+            <div class="cfield"><label for="c-contact">Contact details</label>
+              <input id="c-contact" type="text" maxlength="120" placeholder="Email or phone" required /><p class="cerr" data-err="c-contact"></p></div>
+            <div class="cfield"><label for="c-limit">Registration limit</label>
+              <input id="c-limit" type="number" min="1" max="100000" step="1" required /><p class="cerr" data-err="c-limit"></p></div>
+            <div class="cfield"><label for="c-fee">Entry fee (optional, ₹)</label>
+              <input id="c-fee" type="number" min="0" max="100000" step="1" placeholder="Leave empty for free" /><p class="cerr" data-err="c-fee"></p></div>
+            <div class="cfield cfield--wide"><label for="c-rules">Event rules (optional)</label>
+              <textarea id="c-rules" maxlength="600" placeholder="Eligibility, what to bring, team size..."></textarea><p class="cerr" data-err="c-rules"></p></div>
+          </div>
+
+          <div class="poster-panel">
+            <div class="poster-controls">
+              <h3>Event photo</h3>
+              <p class="profile-note">Optional. JPG, PNG or WebP up to 5 MB. It becomes the cover of your event card and event page.</p>
+              <label class="btn btn--outline poster-upload-btn" for="poster-file">
+                <span class="material-symbols-outlined" aria-hidden="true">upload</span>Choose poster image</label>
+              <input id="poster-file" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+              <p class="profile-note">To replace a poster that is already saved, choose a new image.</p>
+              <p class="form-status" id="poster-status" role="status" aria-live="polite"></p>
+            </div>
+            <div class="poster-preview">
+              <div class="poster-stage" id="poster-stage">
+                <p class="poster-empty" id="poster-empty">Your poster will appear here.</p>
+                <img id="poster-img" alt="Your event poster" hidden />
+              </div>
+              <div class="poster-actions">
+                <button class="btn btn--outline btn--sm" type="button" id="poster-remove" disabled>Remove new poster</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-status" id="create-status" role="status" aria-live="polite"></p>
+          <div class="create-actions">
+            <button class="btn btn--outline" type="button" data-create-close>Cancel</button>
+            <button class="btn btn--plum" type="submit" id="publish-btn">Publish event</button>
+          </div>
+        </form>
+      </div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ============ AI ASSISTANT ============ -->
+  <button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel">
+    <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+    <span class="chat-fab__label">Ask FESTORA</span>
+  </button>
+
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-label="FESTORA assistant" hidden>
+    <header class="chat-head">
+      <div class="chat-head__id">
+        <span class="chat-avatar"><span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span></span>
+        <div>
+          <h2>FESTORA Assistant</h2>
+          <p><span class="chat-dot" aria-hidden="true"></span>Event guide · Recommendations</p>
+        </div>
+      </div>
+      <button class="chat-close" id="chat-close" type="button" aria-label="Close assistant">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+    <div class="chat-chips" id="chat-chips"></div>
+
+    <form class="chat-input" id="chat-form" autocomplete="off">
+      <input id="chat-input" type="text" maxlength="300" placeholder="Ask about events, dates, or what to join…" aria-label="Message the assistant" />
+      <button class="chat-send" type="submit" aria-label="Send message">
+        <span class="material-symbols-outlined" aria-hidden="true">send</span>
+      </button>
+    </form>
+  </section>
+
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/event-data.js"></script>
+  <script src="js/recommendations.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="js/authentication.js"></script>
+  <script src="js/live-events.js"></script>
+  <script src="js/event-effects.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/discover.js"></script>
+  <script src="js/hero-carousel.js"></script>
+  <script src="js/profile-menu.js"></script>
+  <script src="js/create-event.js"></script>
+</body>
+</html>
